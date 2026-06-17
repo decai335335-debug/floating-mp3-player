@@ -1,0 +1,138 @@
+/* Floating MP3 Player Styles */
+
+.floating-mp3-player {
+    position: fixed;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 80px;
+    min-width: 280px;
+    max-width: 350px;
+    background: var(--background-primary);
+    border: 1px solid var(--interactive-accent);
+    border-radius: 8px;
+    padding: 8px 12px;
+    z-index: 9999;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-interface);
+    animation: mp3FadeIn 0.3s ease-out;
+    overflow: hidden;
+}
+
+@keyframes mp3FadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.floating-mp3-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    user-select: none;
+    height: 20px;
+}
+
+.floating-mp3-header span {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-normal);
+}
+
+.floating-mp3-header button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 4px;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.floating-mp3-header button:hover {
+    color: var(--text-normal);
+}
+
+.floating-mp3-player audio {
+    flex: 1;
+    height: 32px;
+    border-radius: 4px;
+    min-width: 0;
+}
+
+.floating-mp3-player audio::-webkit-media-controls-panel {
+    background: var(--background-primary);
+    border-radius: 6px;
+}
+
+.floating-mp3-player audio::-webkit-media-controls-current-time-display,
+.floating-mp3-player audio::-webkit-media-controls-time-remaining-display {
+    color: var(--text-normal);
+    font-family: var(--font-interface);
+}
+
+.floating-mp3-player .speed-btn {
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--interactive-accent);
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    cursor: pointer;
+    font-size: 11px;
+    min-width: 40px;
+    height: 28px;
+    line-height: 1;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.floating-mp3-player .speed-btn:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+/* 适配暗色主题 */
+.theme-dark .floating-mp3-player {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* 响应式 */
+@media (max-width: 500px) {
+    .floating-mp3-player {
+        width: 90vw !important;
+        right: 5vw !important;
+        left: 5vw !important;
+        transform: none !important;
+    }
+}
+
+/* 音频控件紧凑模式 */
+.floating-mp3-player audio::-webkit-media-controls-enclosure {
+    border-radius: 4px;
+    background: var(--background-primary);
+}
+
+.floating-mp3-player audio::-webkit-media-controls-play-button,
+.floating-mp3-player audio::-webkit-media-controls-mute-button,
+.floating-mp3-player audio::-webkit-media-controls-timeline-container {
+    transform: scale(0.85);
+}
+
+/* 暗色主题优化 */
+.theme-dark .floating-mp3-player {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border-color: var(--interactive-accent-hover);
+}

@@ -1,0 +1,9 @@
+{
+  "id": "floating-mp3-player",
+  "name": "Floating MP3 Player",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "点击MP3链接弹出浮动播放器，支持2.5倍速和自定义窗口大小",
+  "author": "Custom",
+  "isDesktopOnly": false
+}
